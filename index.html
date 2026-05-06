@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENSI PRO 07 - VIP</title>
+    <style>
+        body { background-color: #0d1117; color: white; font-family: Arial, sans-serif; text-align: center; padding: 20px; }
+        .container { max-width: 400px; margin: auto; }
+        h1 { color: #ff3e3e; text-shadow: 2px 2px 5px rgba(0,0,0,0.5); margin-bottom: 5px; }
+        .subtitle { font-size: 14px; color: #8b949e; margin-bottom: 20px; }
+        
+        label { display: block; text-align: left; color: #ff3e3e; font-size: 12px; font-weight: bold; margin: 15px 0 5px 5px; text-transform: uppercase; }
+        input, select { width: 100%; background-color: #21262d; color: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #30363d; font-weight: bold; box-sizing: border-box; outline: none; }
+
+        .btn-gerar { width: 100%; background-color: #ff3e3e; color: white; padding: 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; text-transform: uppercase; transition: 0.3s; margin-top: 10px; }
+        .btn-gerar:hover { background-color: #cc0000; transform: scale(1.02); }
+
+        #resultado-card { display: none; background-color: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 20px; text-align: left; margin-top: 20px; border-left: 5px solid #ff3e3e; }
+        .res-line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #21262d; }
+        .res-line:last-child { border-bottom: none; }
+        .res-label { color: #8b949e; font-size: 13px; }
+        .res-value { font-weight: bold; color: white; }
+        .green { color: #00ff88; }
+        .footer { margin-top: 40px; font-size: 12px; opacity: 0.5; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>SENSI PRO 07 🎯</h1>
+        <p class="subtitle">O melhor gerador de sensibilidade e otimização</p>
+
+        <label>Marca/Modelo do Celular</label>
+        <input type="text" id="marca" list="modelos-list" placeholder="Digite a marca ou modelo...">
+        <datalist id="modelos-list">
+            <!-- Samsung -->
+            <option value="Samsung Galaxy A03">
+            <option value="Samsung Galaxy A10">
+            <option value="Samsung Galaxy A32">
+            <option value="Samsung Galaxy S23 Ultra">
+            <!-- Motorola -->
+            <option value="Motorola Moto G8">
+            <option value="Motorola Moto G60">
+            <option value="Motorola Edge 30">
+            <!-- iPhone -->
+            <option value="iPhone 11 Pro">
+            <option value="iPhone 13">
+            <option value="iPhone XR">
+            <!-- Xiaomi -->
+            <option value="Xiaomi Redmi Note 11">
+            <option value="Xiaomi Poco X3 Pro">
+        </datalist>
+
+        <label>Famoso de Referência</label>
+        <input type="text" id="famoso" placeholder="Ex: Marechal, Nobru">
+
+        <label>DPI do Dispositivo</label>
+        <input type="number" id="dpi" placeholder="Ex: 600">
+
+        <label>Tipo de Sensi</label>
+        <select id="tipo">
+            <option value="NORMAL">SENSI NORMAL</option>
+            <option value="ESPECIAL">SENSI ESPECIAL</option>
+            <option value="LENDARIA">SENSI LENDÁRIA</option>
+        </select>
+
+        <label>Velocidade de Preferência</label>
+        <select id="velocidade">
+            <option value="ALTA">ALTA (MAIS RÁPIDA)</option>
+            <option value="MEDIA">MÉDIA (EQUILIBRADA)</option>
+            <option value="BAIXA">BAIXA (MAIS PRECISÃO)</option>
+        </select>
+
+        <button class="btn-gerar" onclick="gerarSensi()">GERAR SENSI VIP 🚀</button>
+
+        <div id="resultado-card">
+            <div style="color: #ff3e3e; font-weight: bold; margin-bottom: 15px; text-align: center;">✅ SENSI OTIMIZADA</div>
+            <div class="res-line"><span class="res-label">MODELO:</span><span class="res-value" id="r-modelo">-</span></div>
+            <div class="res-line"><span class="res-label">GERAL:</span><span class="res-value" id="r-geral">0</span></div>
+            <div class="res-line"><span class="res-label">RED DOT:</span><span class="res-value" id="r-red">0</span></div>
+            <div class="res-line"><span class="res-label">MIRA 2X:</span><span class="res-value" id="r-2x">0</span></div>
+            <div class="res-line"><span class="res-label">MIRA 4X:</span><span class="res-value" id="r-4x">0</span></div>
+            <div class="res-line"><span class="res-label">DPI:</span><span class="res-value green" id="r-dpi">0</span></div>
+            <div class="res-line"><span class="res-label">FAMOSO:</span><span class="res-value" id="r-famoso">-</span></div>
+            <div class="res-line"><span class="res-label">BOTÃO:</span><span class="res-value"><span id="r-botao">0</span>%</span></div>
+        </div>
+
+        <div class="footer">Criado por ojociel25-dot</div>
+    </div>
+
+    <script>
+        function gerarSensi() {
+            const marca = document.getElementById('marca').value || "Mobile";
+            const famoso = document.getElementById('famoso').value || "Pro";
+            const dpi = parseInt(document.getElementById('dpi').value) || 600;
+            const velocidade = document.getElementById('velocidade').value;
+            const tipo = document.getElementById('tipo').value;
+
+            // Matemática do Bot
+            let min, max;
+            if (velocidade === "ALTA") { min = 170; max = 200; }
+            else if (velocidade === "MEDIA") { min = 120; max = 169; }
+            else { min = 85; max = 119; }
+
+            // Bônus se for Sensi Lendária
+            if (tipo === "LENDARIA") { min += 10; max = 200; }
+
+            const r = (n1, n2) => {
+                let res = Math.floor(Math.random() * (n2 - n1 + 1) + n1);
+                return res > 200 ? 200 : res;
+            };
+
+            document.getElementById('r-modelo').innerText = marca.toUpperCase();
+            document.getElementById('r-famoso').innerText = famoso.toUpperCase();
+            document.getElementById('r-dpi').innerText = dpi;
+            document.getElementById('r-geral').innerText = r(min, max);
+            document.getElementById('r-red').innerText = r(min - 5, max);
+            document.getElementById('r-2x').innerText = r(min, max);
+            document.getElementById('r-4x').innerText = r(min, max);
+            document.getElementById('r-botao').innerText = r(38, 55);
+
+            document.getElementById('resultado-card').style.display = 'block';
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+
